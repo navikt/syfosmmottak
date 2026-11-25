@@ -146,7 +146,6 @@ class BlockingApplicationRunner(
             val now = Instant.now().toEpochMilli()
             val delay = now - message.jmsTimestamp
             INCOMING_MESSAGE_DELAY.observe(delay / 1000.0)
-
             val requestLatency = REQUEST_TIME.startTimer()
             val fellesformat = safeUnmarshal(inputMessageText)
             val receiverBlock = fellesformat.get<XMLMottakenhetBlokk>()
@@ -178,7 +177,7 @@ class BlockingApplicationRunner(
                     orgNr = legekontorOrgNr,
                     msgId = msgId,
                 )
-            logger.info("Received message, {}", StructuredArguments.fields(loggingMeta))
+            logger.info("Received message, now: $now, jmsTime: ${message.jmsTimestamp}, {}", StructuredArguments.fields(loggingMeta))
             try {
 
                 val properties = mutableMapOf<String, Any>()
