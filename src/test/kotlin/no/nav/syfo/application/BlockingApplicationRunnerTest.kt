@@ -242,4 +242,21 @@ internal class BlockingApplicationRunnerTest {
             }
         }
     }
+
+    @Test
+    internal fun `Sykmelding uten gyldig pasient ident gi avvist apprec`() {
+        every { applicationState.ready } returns true andThen false
+        val stringInput = getFileAsString("src/test/resources/fellesformat-blank-fnr.xml")
+        val textMessage = mockk<TextMessage>(relaxed = true)
+        every { textMessage.text } returns stringInput
+        every { inputconsumer.receive(1000) } returns textMessage
+
+        runBlocking {
+            blockingApplicationRunner.run()
+
+            coVerify {
+                kafkaproducerApprec.send(match { it.value().apprecStatus == ApprecStatus.AVVIST })
+            }
+        }
+    }
 }

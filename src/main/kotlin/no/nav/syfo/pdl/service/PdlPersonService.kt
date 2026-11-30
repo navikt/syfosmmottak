@@ -1,7 +1,6 @@
 package no.nav.syfo.pdl.service
 
 import net.logstash.logback.argument.StructuredArguments
-import no.nav.syfo.application.sikkerlogg
 import no.nav.syfo.client.AccessTokenClientV2
 import no.nav.syfo.logger
 import no.nav.syfo.pdl.client.PdlClient
@@ -19,7 +18,11 @@ class PdlPersonService(
         loggingMeta: LoggingMeta,
     ): Map<String, PdlPerson?> {
         val stsToken = accessTokenClientV2.getAccessTokenV2(pdlScope)
-        val pdlResponse = pdlClient.getIdenter(identer, stsToken)
+        val gyldigeIdenter = identer.filter { it.isNotBlank() }
+        if (gyldigeIdenter.isEmpty()) {
+            return emptyMap()
+        }
+        val pdlResponse = pdlClient.getIdenter(gyldigeIdenter, stsToken)
 
         if (pdlResponse.errors != null) {
             pdlResponse.errors.forEach {

@@ -177,7 +177,10 @@ class BlockingApplicationRunner(
                     orgNr = legekontorOrgNr,
                     msgId = msgId,
                 )
-            logger.info("Received message, now: $now, jmsTime: ${message.jmsTimestamp}, {}", StructuredArguments.fields(loggingMeta))
+            logger.info(
+                "Received message, now: $now, jmsTime: ${message.jmsTimestamp}, {}",
+                StructuredArguments.fields(loggingMeta),
+            )
             try {
 
                 val properties = mutableMapOf<String, Any>()
@@ -355,7 +358,6 @@ class BlockingApplicationRunner(
                         pasient,
                         signerendeAktorId = signerendeAktorId,
                         healthInformation,
-                        originaltPasientFnr,
                         loggingMeta,
                         fellesformat,
                         ediLoggId,

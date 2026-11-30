@@ -30,8 +30,8 @@ class PdlClient(
         graphQlBody: Any,
         stsToken: String,
     ): R {
-        val response = httpClient
-            .post(basePath) {
+        val response =
+            httpClient.post(basePath) {
                 setBody(graphQlBody)
                 header(HttpHeaders.Authorization, "Bearer $stsToken")
                 header(temaHeader, tema)

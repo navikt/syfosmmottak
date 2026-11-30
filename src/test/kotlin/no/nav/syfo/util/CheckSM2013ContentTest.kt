@@ -36,7 +36,6 @@ internal class CheckSM2013ContentTest {
         val pasient = null
         val behandler = mockk<PdlPerson>(relaxed = true)
         val (healthInformation, _) = extractHelseOpplysningerArbeidsuforhet(fellesformat)
-        val originaltPasientFnr = "10987654321"
         val loggingMeta = mockk<LoggingMeta>(relaxed = true)
         val ediLoggId = "12312"
         val msgId = "1231-232"
@@ -63,7 +62,6 @@ internal class CheckSM2013ContentTest {
                 pasient,
                 behandler.aktorId,
                 healthInformation,
-                originaltPasientFnr,
                 loggingMeta,
                 fellesformat,
                 ediLoggId,
@@ -93,7 +91,6 @@ internal class CheckSM2013ContentTest {
             )
         val behandler = null
         val (healthInformation, _) = extractHelseOpplysningerArbeidsuforhet(fellesformat)
-        val originaltPasientFnr = "10987654321"
         val loggingMeta = mockk<LoggingMeta>(relaxed = true)
         val ediLoggId = "12312"
         val msgId = "1231-232"
@@ -119,7 +116,6 @@ internal class CheckSM2013ContentTest {
                 pasient,
                 behandler,
                 healthInformation,
-                originaltPasientFnr,
                 loggingMeta,
                 fellesformat,
                 ediLoggId,
@@ -149,7 +145,6 @@ internal class CheckSM2013ContentTest {
             )
         val behandler = null
         val (healthInformation, _) = extractHelseOpplysningerArbeidsuforhet(fellesformat)
-        val originaltPasientFnr = "10987654321"
         val loggingMeta = mockk<LoggingMeta>(relaxed = true)
         val ediLoggId = "12312"
         val msgId = "1231-232"
@@ -176,7 +171,6 @@ internal class CheckSM2013ContentTest {
                 pasient,
                 behandler,
                 healthInformation,
-                originaltPasientFnr,
                 loggingMeta,
                 fellesformat,
                 ediLoggId,
@@ -310,7 +304,6 @@ internal class CheckSM2013ContentTest {
                         systemVersjon = "1.0.2"
                     }
             }
-        val originaltPasientFnr = "10987654321"
         val loggingMeta = mockk<LoggingMeta>(relaxed = true)
         val ediLoggId = "12312"
         val msgId = "1231-232"
@@ -337,7 +330,6 @@ internal class CheckSM2013ContentTest {
                 pasientPDL,
                 behandlerPdl.aktorId,
                 healthInformation,
-                originaltPasientFnr,
                 loggingMeta,
                 fellesformat,
                 ediLoggId,
@@ -441,7 +433,6 @@ internal class CheckSM2013ContentTest {
                         systemVersjon = "1.0.2"
                     }
             }
-        val originaltPasientFnr = "10987654321"
         val loggingMeta = mockk<LoggingMeta>(relaxed = true)
         val ediLoggId = "12312"
         val msgId = "1231-232"
@@ -467,7 +458,6 @@ internal class CheckSM2013ContentTest {
                 pasientPDL,
                 behandlerNull,
                 healthInformation,
-                originaltPasientFnr,
                 loggingMeta,
                 fellesformat,
                 ediLoggId,
@@ -579,7 +569,6 @@ internal class CheckSM2013ContentTest {
                         systemVersjon = "1.0.2"
                     }
             }
-        val originaltPasientFnr = "10987654321"
         val loggingMeta = mockk<LoggingMeta>(relaxed = true)
         val ediLoggId = "12312"
         val msgId = "1231-232"
@@ -605,7 +594,6 @@ internal class CheckSM2013ContentTest {
                 pasientPDL,
                 behandlerNull,
                 healthInformation,
-                originaltPasientFnr,
                 loggingMeta,
                 fellesformat,
                 ediLoggId,
@@ -743,7 +731,6 @@ internal class CheckSM2013ContentTest {
                         systemVersjon = "1.0.2"
                     }
             }
-        val originaltPasientFnr = "10987654321"
         val loggingMeta = mockk<LoggingMeta>(relaxed = true)
         val ediLoggId = "12312"
         val msgId = "1231-232"
@@ -769,7 +756,6 @@ internal class CheckSM2013ContentTest {
                 pasientPDL,
                 behandlerNull,
                 healthInformation,
-                originaltPasientFnr,
                 loggingMeta,
                 fellesformat,
                 ediLoggId,
@@ -907,7 +893,6 @@ internal class CheckSM2013ContentTest {
                         systemVersjon = "1.0.2"
                     }
             }
-        val originaltPasientFnr = "10987654321"
         val loggingMeta = mockk<LoggingMeta>(relaxed = true)
         val ediLoggId = "12312"
         val msgId = "1231-232"
@@ -933,7 +918,6 @@ internal class CheckSM2013ContentTest {
                 pasientPDL,
                 behandlerNull,
                 healthInformation,
-                originaltPasientFnr,
                 loggingMeta,
                 fellesformat,
                 ediLoggId,
@@ -1078,7 +1062,6 @@ internal class CheckSM2013ContentTest {
                         systemVersjon = "1.0.2"
                     }
             }
-        val originaltPasientFnr = "10987654321"
         val loggingMeta = mockk<LoggingMeta>(relaxed = true)
         val ediLoggId = "12312"
         val msgId = "1231-232"
@@ -1104,7 +1087,6 @@ internal class CheckSM2013ContentTest {
                 pasientPDL,
                 behandlerPdl.aktorId,
                 healthInformation,
-                originaltPasientFnr,
                 loggingMeta,
                 fellesformat,
                 ediLoggId,
@@ -1249,7 +1231,6 @@ internal class CheckSM2013ContentTest {
                         systemVersjon = "1.0.2"
                     }
             }
-        val originaltPasientFnr = "10987654321"
         val loggingMeta = mockk<LoggingMeta>(relaxed = true)
         val ediLoggId = "12312"
         val msgId = "1231-232"
@@ -1275,7 +1256,6 @@ internal class CheckSM2013ContentTest {
                 pasientPDL,
                 behandlerPdl.aktorId,
                 healthInformation,
-                originaltPasientFnr,
                 loggingMeta,
                 fellesformat,
                 ediLoggId,
@@ -1420,7 +1400,6 @@ internal class CheckSM2013ContentTest {
                         systemVersjon = "1.0.2"
                     }
             }
-        val originaltPasientFnr = "10987654321"
         val loggingMeta = mockk<LoggingMeta>(relaxed = true)
         val ediLoggId = "12312"
         val msgId = "1231-232"
@@ -1446,7 +1425,6 @@ internal class CheckSM2013ContentTest {
                 pasientPDL,
                 behandlerPdl.aktorId,
                 healthInformation,
-                originaltPasientFnr,
                 loggingMeta,
                 fellesformat,
                 ediLoggId,
@@ -1590,7 +1568,6 @@ internal class CheckSM2013ContentTest {
                         systemVersjon = "1.0.2"
                     }
             }
-        val originaltPasientFnr = "10987654321"
         val loggingMeta = mockk<LoggingMeta>(relaxed = true)
         val ediLoggId = "12312"
         val msgId = "1231-232"
@@ -1616,7 +1593,6 @@ internal class CheckSM2013ContentTest {
                 pasientPDL,
                 behandlerPdl.aktorId,
                 healthInformation,
-                originaltPasientFnr,
                 loggingMeta,
                 fellesformat,
                 ediLoggId,
@@ -1761,7 +1737,6 @@ internal class CheckSM2013ContentTest {
                         systemVersjon = "1.0.2"
                     }
             }
-        val originaltPasientFnr = "10987654321"
         val loggingMeta = mockk<LoggingMeta>(relaxed = true)
         val ediLoggId = "12312"
         val msgId = "1231-232"
@@ -1787,7 +1762,6 @@ internal class CheckSM2013ContentTest {
                 pasientPDL,
                 behandlerPdl.aktorId,
                 healthInformation,
-                originaltPasientFnr,
                 loggingMeta,
                 fellesformat,
                 ediLoggId,
@@ -1932,7 +1906,6 @@ internal class CheckSM2013ContentTest {
                         systemVersjon = "1.0.2"
                     }
             }
-        val originaltPasientFnr = "10987654321"
         val loggingMeta = mockk<LoggingMeta>(relaxed = true)
         val ediLoggId = "12312"
         val msgId = "1231-232"
@@ -1958,7 +1931,6 @@ internal class CheckSM2013ContentTest {
                 pasientPDL,
                 behandlerPdl.aktorId,
                 healthInformation,
-                originaltPasientFnr,
                 loggingMeta,
                 fellesformat,
                 ediLoggId,
@@ -2103,7 +2075,6 @@ internal class CheckSM2013ContentTest {
                         systemVersjon = "1.0.2"
                     }
             }
-        val originaltPasientFnr = "10987654321"
         val loggingMeta = mockk<LoggingMeta>(relaxed = true)
         val ediLoggId = "12312"
         val msgId = "1231-232"
@@ -2129,7 +2100,6 @@ internal class CheckSM2013ContentTest {
                 pasientPDL,
                 behandlerPdl.aktorId,
                 healthInformation,
-                originaltPasientFnr,
                 loggingMeta,
                 fellesformat,
                 ediLoggId,
@@ -2154,7 +2124,7 @@ internal class CheckSM2013ContentTest {
         val pasientPDL =
             PdlPerson(
                 listOf(
-                    PdlIdent("10987654321", false, "FOLKEREGISTERIDENT"),
+                    PdlIdent("14077700162", false, "FOLKEREGISTERIDENT"),
                     PdlIdent("aktorId", false, "AKTORID"),
                 ),
             )
@@ -2274,7 +2244,6 @@ internal class CheckSM2013ContentTest {
                         systemVersjon = "1.0.2"
                     }
             }
-        val originaltPasientFnr = "14077700162"
         val loggingMeta = mockk<LoggingMeta>(relaxed = true)
         val ediLoggId = "12312"
         val msgId = "1231-232"
@@ -2302,7 +2271,6 @@ internal class CheckSM2013ContentTest {
                 pasientPDL,
                 behandlerPdl.aktorId,
                 healthInformation,
-                originaltPasientFnr,
                 loggingMeta,
                 fellesformat,
                 ediLoggId,
@@ -2457,7 +2425,6 @@ internal class CheckSM2013ContentTest {
                         systemVersjon = "1.0.2"
                     }
             }
-        val originaltPasientFnr = "14077700165"
         val loggingMeta = mockk<LoggingMeta>(relaxed = true)
         val ediLoggId = "12312"
         val msgId = "1231-232"
@@ -2485,7 +2452,6 @@ internal class CheckSM2013ContentTest {
                 pasientPDL,
                 behandlerPdl.aktorId,
                 healthInformation,
-                originaltPasientFnr,
                 loggingMeta,
                 fellesformat,
                 ediLoggId,

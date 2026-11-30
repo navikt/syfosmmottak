@@ -32,7 +32,6 @@ fun checkSM2013Content(
     pasient: PdlPerson?,
     signerendeAktorId: String?,
     healthInformation: HelseOpplysningerArbeidsuforhet,
-    originaltPasientFnr: String,
     loggingMeta: LoggingMeta,
     fellesformat: XMLEIFellesformat,
     ediLoggId: String,
@@ -276,7 +275,7 @@ fun checkSM2013Content(
         return true
     }
 
-    if (erTestFnr(originaltPasientFnr) && env.cluster == "prod-gcp") {
+    if (erTestFnr(pasient.fnr) && env.cluster == "prod-gcp") {
         handleTestFnrInProd(
             loggingMeta,
             fellesformat,

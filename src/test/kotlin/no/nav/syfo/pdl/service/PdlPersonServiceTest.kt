@@ -2,6 +2,7 @@ package no.nav.syfo.pdl.service
 
 import io.mockk.clearAllMocks
 import io.mockk.coEvery
+import io.mockk.coVerify
 import io.mockk.mockkClass
 import kotlinx.coroutines.runBlocking
 import no.nav.syfo.client.AccessTokenClientV2
@@ -11,7 +12,7 @@ import no.nav.syfo.pdl.client.model.HentIdenterBolk
 import no.nav.syfo.pdl.client.model.PdlIdent
 import no.nav.syfo.pdl.client.model.ResponseData
 import no.nav.syfo.util.LoggingMeta
-import org.junit.jupiter.api.Assertions
+import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
@@ -27,6 +28,18 @@ internal class PdlPersonServiceTest {
     internal fun `Set up`() {
         clearAllMocks()
         coEvery { accessTokenClientV2.getAccessTokenV2(any()) } returns "token"
+    }
+
+    @Test
+    internal fun `Filtrerer ut blanke identer`() {
+        runBlocking {
+            assertEquals(
+                emptyMap<String, Any>(),
+                pdlPersonService.getIdenter(listOf("", " "), loggingMeta),
+            )
+        }
+
+        coVerify(exactly = 0) { pdlClient.getIdenter(any(), any()) }
     }
 
     @Test
@@ -60,8 +73,8 @@ internal class PdlPersonServiceTest {
         runBlocking {
             val identer = pdlPersonService.getIdenter(listOf("fnrPasient", "fnrLege"), loggingMeta)
 
-            Assertions.assertEquals("aktorIdPasient", identer["fnrPasient"]?.aktorId)
-            Assertions.assertEquals("aktorIdLege", identer["fnrLege"]?.aktorId)
+            assertEquals("aktorIdPasient", identer["fnrPasient"]?.aktorId)
+            assertEquals("aktorIdLege", identer["fnrLege"]?.aktorId)
         }
     }
 
@@ -97,8 +110,8 @@ internal class PdlPersonServiceTest {
         runBlocking {
             val identer = pdlPersonService.getIdenter(listOf("fnrPasient", "fnrLege"), loggingMeta)
 
-            Assertions.assertEquals("aktorIdPasient", identer["fnrPasient"]?.aktorId)
-            Assertions.assertEquals("aktorIdLege", identer["fnrLege"]?.aktorId)
+            assertEquals("aktorIdPasient", identer["fnrPasient"]?.aktorId)
+            assertEquals("aktorIdLege", identer["fnrLege"]?.aktorId)
         }
     }
 
@@ -125,8 +138,8 @@ internal class PdlPersonServiceTest {
         runBlocking {
             val identer = pdlPersonService.getIdenter(listOf("fnrPasient", "fnrLege"), loggingMeta)
 
-            Assertions.assertEquals(null, identer["fnrPasient"]?.aktorId)
-            Assertions.assertEquals("aktorIdLege", identer["fnrLege"]?.aktorId)
+            assertEquals(null, identer["fnrPasient"]?.aktorId)
+            assertEquals("aktorIdLege", identer["fnrLege"]?.aktorId)
         }
     }
 
