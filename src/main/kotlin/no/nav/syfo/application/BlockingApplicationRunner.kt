@@ -103,7 +103,7 @@ class BlockingApplicationRunner(
     private val pdlPersonService: PdlPersonService,
     private val bucketUploadService: BucketUploadService,
     private val kafkaproducerreceivedSykmelding:
-        KafkaProducer<String, ReceivedSykmeldingWithValidation>,
+    KafkaProducer<String, ReceivedSykmeldingWithValidation>,
     private val kafkaproducerApprec: KafkaProducer<String, Apprec>,
     private val kafkaproducerManuellOppgave: KafkaProducer<String, ManuellOppgave>,
     private val virusScanService: VirusScanService,
@@ -562,10 +562,10 @@ class BlockingApplicationRunner(
                 val validationResult =
                     syfoSykemeldingRuleClient.executeRuleValidation(receivedSykmelding, loggingMeta)
                 SYKMELDING_XML_SIGNERING.labels(
-                        receivedSykmelding.sykmelding.avsenderSystem.navn,
-                        signeringsType,
-                        recursive.toString(),
-                    )
+                    receivedSykmelding.sykmelding.avsenderSystem.navn,
+                    signeringsType,
+                    recursive.toString(),
+                )
                     .inc()
 
                 UploadSykmeldingService.uploadOriginalMessage(sykmeldingId, inputMessageText)
@@ -585,6 +585,7 @@ class BlockingApplicationRunner(
                             receivedSykmelding = receivedSykmelding,
                             kafkaproducerreceivedSykmelding = kafkaproducerreceivedSykmelding,
                         )
+
                     status == Status.INVALID ->
                         handleStatusINVALID(
                             validationResult = validationResult,
@@ -599,6 +600,7 @@ class BlockingApplicationRunner(
                             msgId = msgId,
                             msgHead = msgHead,
                         )
+
                     status == Status.MANUAL_PROCESSING ->
                         handleStatusMANUALPROCESSING(
                             receivedSykmelding = receivedSykmelding,
@@ -611,6 +613,7 @@ class BlockingApplicationRunner(
                             kafkaproducerManuellOppgave = kafkaproducerManuellOppgave,
                             syfoSmManuellTopic = env.syfoSmManuellTopic,
                         )
+
                     else ->
                         throw RuntimeException(
                             "Unhandled ${validationResult.status} for ${receivedSykmelding.sykmelding.id}",
@@ -681,9 +684,9 @@ class BlockingApplicationRunner(
     }
 
     private suspend fun getIdenter(
-        identer: List<String>,
+        identer: List<String?>,
         loggingMeta: LoggingMeta,
-    ): Map<String, PdlPerson?> = pdlPersonService.getIdenter(identer, loggingMeta)
+    ): Map<String, PdlPerson?> = pdlPersonService.getIdenter(identer.filterNotNull(), loggingMeta)
 
     private suspend fun getBehandlenedeBehandler(
         healthInformation: HelseOpplysningerArbeidsuforhet,
