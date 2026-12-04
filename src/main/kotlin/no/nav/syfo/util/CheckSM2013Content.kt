@@ -19,6 +19,7 @@ import no.nav.syfo.handlestatus.handleDoctorNotFoundInPDL
 import no.nav.syfo.handlestatus.handleFnrAndDnrAndHprIsmissingFromBehandler
 import no.nav.syfo.handlestatus.handleHovedDiagnoseDiagnoseBeskrivelseMissing
 import no.nav.syfo.handlestatus.handleHovedDiagnoseDiagnosekodeMissing
+import no.nav.syfo.handlestatus.handleHoveddiagnoserDiagnosekodeVerkIsMissing
 import no.nav.syfo.handlestatus.handleMedisinskeArsakskodeHarUgyldigVerdi
 import no.nav.syfo.handlestatus.handleMedisinskeArsakskodeIsmissing
 import no.nav.syfo.handlestatus.handlePatientNotFoundInPDL
@@ -111,6 +112,24 @@ fun checkSM2013Content(
             }
     ) {
         handleBiDiagnoserDiagnosekodeIsMissing(
+            loggingMeta,
+            fellesformat,
+            ediLoggId,
+            msgId,
+            msgHead,
+            env,
+            kafkaproducerApprec,
+            duplicationService,
+            duplicateCheck,
+        )
+        return true
+    }
+
+    if (
+        healthInformation.medisinskVurdering?.hovedDiagnose != null &&
+        healthInformation.medisinskVurdering.hovedDiagnose.diagnosekode.s == null
+    ) {
+        handleHoveddiagnoserDiagnosekodeVerkIsMissing(
             loggingMeta,
             fellesformat,
             ediLoggId,

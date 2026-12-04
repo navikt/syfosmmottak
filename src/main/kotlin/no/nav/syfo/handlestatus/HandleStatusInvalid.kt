@@ -255,6 +255,38 @@ fun handleBiDiagnoserDiagnosekodeIsMissing(
     sendApprec(apprec, env, kafkaproducerApprec, loggingMeta, duplicationService, duplicateCheck)
 }
 
+fun handleHoveddiagnoserDiagnosekodeVerkIsMissing(
+    loggingMeta: LoggingMeta,
+    fellesformat: XMLEIFellesformat,
+    ediLoggId: String,
+    msgId: String,
+    msgHead: XMLMsgHead,
+    env: EnvironmentVariables,
+    kafkaproducerApprec: KafkaProducer<String, Apprec>,
+    duplicationService: DuplicationService,
+    duplicateCheck: DuplicateCheck,
+) {
+    logger.warn(
+        "Sykmeldingen er avvist fordi hoveddiagnose er angitt, men mangler diagnosekodeverk (s) {} {}",
+        fields(loggingMeta),
+        keyValue("avvistAv", env.applicationName),
+    )
+
+    val apprec =
+        fellesformatToAppprec(
+            fellesformat,
+            "Sykmeldingen kan ikke rettes, det må skrives en ny." +
+                "Pasienten har ikke fått beskjed, men venter på ny sykmelding fra deg. Grunnet følgende:" +
+                "Diagnosekodeverk på hoveddiagnose mangler. Kontakt din EPJ-leverandør",
+            ediLoggId,
+            msgId,
+            msgHead,
+        )
+
+    sendApprec(apprec, env, kafkaproducerApprec, loggingMeta, duplicationService, duplicateCheck)
+}
+
+
 fun handleBiDiagnoserDiagnosekodeVerkIsMissing(
     loggingMeta: LoggingMeta,
     fellesformat: XMLEIFellesformat,
