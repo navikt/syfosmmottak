@@ -10,35 +10,35 @@ val coroutinesVersion = "1.11.0"
 val syfoXmlCodegenVersion = "2.0.1"
 val ibmMqVersion = "10.0.1.0"
 val javaxActivationVersion = "1.1.1"
-val jacksonVersion = "3.2.4"
+val jacksonVersion = "3.3.1"
 val jaxbApiVersion = "2.4.0-b180830.0359"
-val kafkaVersion = "4.3.1"
-val ktorVersion = "3.6.0"
-val logbackVersion = "1.6.3"
+val kafkaVersion = "4.4.0"
+val ktorVersion = "3.6.3"
+val logbackVersion = "1.6.10"
 val logstashEncoderVersion = "9.0"
 val prometheusVersion = "0.16.0"
 val javaxAnnotationApiVersion = "1.3.2"
 val jaxbRuntimeVersion = "2.4.0-b180830.0438"
 val javaTimeAdapterVersion = "1.1.3"
-val mockkVersion = "1.14.11"
-val googleCloudStorageVersion = "2.75.0"
+val mockkVersion = "1.14.13"
+val googleCloudStorageVersion = "2.82.0"
 val junitJupiterVersion = "6.1.3"
-val flywayVersion = "13.11.1"
+val flywayVersion = "13.15.0"
 val hikariVersion = "7.1.0"
-val postgresVersion = "42.7.14"
+val postgresVersion = "42.7.15"
 val ktfmtVersion = "0.65"
-val opentelemetryVersion = "2.21.0"
+val opentelemetryVersion = "2.34.0"
 val diagnosekoderVersion = "1.2026.0"
 val testcontainerVersion = "2.0.5"
 
 
 // Included due vulnerabilities in this transitive dependency
-val bcprovJdk18onVersion = "1.86"
+val bcprovJdk18onVersion = "1.87"
 
 plugins {
     id("application")
-    kotlin("jvm") version "2.4.20"
-    id("com.diffplug.spotless") version "8.10.4"
+    kotlin("jvm") version "2.5.0"
+    id("com.diffplug.spotless") version "8.12.0"
 }
 
 application {
